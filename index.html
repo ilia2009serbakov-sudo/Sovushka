@@ -1,0 +1,1006 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F2E9">
+  <meta name="description" content="Детская студия СОВУШКА в Соломбале, Архангельск. Творческие занятия, развитие, подготовка к школе и занятия для детей и взрослых.">
+
+  <title>СОВУШКА — творческая студия в Соломбале</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #F6F2E9;
+      --green: #34483F;
+      --green-deep: #283A32;
+      --terracotta: #D88763;
+      --yellow: #E7C77B;
+      --sage: #D8DFD2;
+      --ink: #343A36;
+      --muted: #74776F;
+      --white: #FFFFFF;
+      --line: rgba(52, 72, 63, .16);
+
+      --container: 1240px;
+      --side: clamp(20px, 4vw, 48px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--terracotta);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(100% - var(--side) * 2, var(--container));
+      margin-inline: auto;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 242, 233, .96);
+    }
+
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50% 50% 46% 46%;
+      background: var(--green);
+      color: var(--paper);
+      font: 800 21px/1 "Onest", sans-serif;
+      letter-spacing: -.08em;
+    }
+
+    .brand-name {
+      display: block;
+      color: var(--green);
+      font: 800 20px/1 "Onest", sans-serif;
+      letter-spacing: .025em;
+    }
+
+    .brand-caption {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 2.2vw, 30px);
+      margin-left: auto;
+    }
+
+    .main-nav a {
+      color: var(--green);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: color .2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--terracotta);
+    }
+
+    .header-cta {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 21px;
+      border-radius: 7px;
+      background: var(--terracotta);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .header-cta:hover,
+    .button-primary:hover {
+      background: #C87552;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 5px auto;
+      background: currentColor;
+      transition: transform .2s ease;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 58px 0 52px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      grid-template-rows: auto auto auto 1fr auto;
+      grid-template-areas:
+        "eyebrow visual"
+        "title visual"
+        "intro visual"
+        "directions visual"
+        "actions visual";
+      column-gap: clamp(44px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      grid-area: eyebrow;
+      align-self: end;
+      margin: 0 0 23px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      grid-area: title;
+      max-width: 590px;
+      margin: 0;
+      color: var(--green);
+      font: 700 clamp(48px, 4.35vw, 64px)/1.07 "Onest", sans-serif;
+      letter-spacing: -.055em;
+    }
+
+    .intro {
+      grid-area: intro;
+      max-width: 510px;
+      margin: 25px 0 0;
+      color: #555D56;
+      font-size: 17px;
+      line-height: 1.68;
+    }
+
+    /* DIRECTIONS */
+
+    .directions {
+      grid-area: directions;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 19px;
+      max-width: 510px;
+      margin-top: 27px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .direction {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .direction::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    /* BUTTONS */
+
+    .hero-actions {
+      grid-area: actions;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px 25px;
+      margin-top: 31px;
+    }
+
+    .button {
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 25px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+    }
+
+    .button-primary {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    .button-secondary {
+      padding-inline: 0;
+      color: var(--green);
+    }
+
+    .button-secondary:hover {
+      color: var(--terracotta);
+    }
+
+    .button-arrow {
+      font-size: 18px;
+      line-height: 1;
+      transition: transform .2s ease;
+    }
+
+    .button-secondary:hover .button-arrow {
+      transform: translateX(4px);
+    }
+
+    /* VISUAL PLACEHOLDER */
+
+    .hero-visual {
+      grid-area: visual;
+      position: relative;
+      min-width: 0;
+      width: 100%;
+      max-width: 620px;
+      justify-self: end;
+      margin: 0;
+    }
+
+    .visual-frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 5 / 5.65;
+      min-height: 520px;
+      border-radius: 10px;
+      background: #E8E2D5;
+      isolation: isolate;
+    }
+
+    .visual-art {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          ellipse at 70% 22%,
+          rgba(231, 199, 123, .62),
+          transparent 30%
+        ),
+        radial-gradient(
+          ellipse at 20% 85%,
+          rgba(216, 135, 99, .24),
+          transparent 35%
+        ),
+        #E8E2D5;
+    }
+
+    .paper-sheet {
+      position: absolute;
+      width: 57%;
+      height: 66%;
+      left: 21%;
+      top: 16%;
+      transform: rotate(-5deg);
+      background: #F8F5ED;
+      box-shadow: 0 18px 36px rgba(52, 72, 63, .10);
+    }
+
+    .paper-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 11% 10%;
+      border: 1px solid rgba(52, 72, 63, .16);
+    }
+
+    .art-shape {
+      position: absolute;
+      width: 36%;
+      aspect-ratio: 1;
+      left: 33%;
+      top: 30%;
+      border-radius: 48% 52% 58% 42%;
+      background: var(--terracotta);
+      transform: rotate(23deg);
+    }
+
+    .art-shape::after {
+      content: "";
+      position: absolute;
+      width: 48%;
+      height: 48%;
+      right: -25%;
+      bottom: -16%;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+
+    .art-line {
+      position: absolute;
+      width: 49%;
+      height: 2px;
+      left: 26%;
+      top: 68%;
+      background: rgba(52, 72, 63, .35);
+      transform: rotate(-8deg);
+    }
+
+    .art-brush {
+      position: absolute;
+      width: 13px;
+      height: 44%;
+      right: 18%;
+      top: 23%;
+      border-radius: 10px;
+      background: var(--green);
+      transform: rotate(31deg);
+      transform-origin: center;
+    }
+
+    .art-brush::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: -3px;
+      width: 19px;
+      height: 26px;
+      border-radius: 80% 80% 20% 20%;
+      background: var(--terracotta);
+    }
+
+    .art-brush::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 2px;
+      width: 9px;
+      height: 10px;
+      border-radius: 0 0 5px 5px;
+      background: #B7A58A;
+    }
+
+    .placeholder-note {
+      position: absolute;
+      left: 24px;
+      bottom: 23px;
+      max-width: 240px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      line-height: 1.55;
+      text-transform: uppercase;
+    }
+
+    .visual-index {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: rgba(52, 72, 63, .6);
+      font: 600 11px/1 "Onest", sans-serif;
+      letter-spacing: .12em;
+    }
+
+    /* BOTTOM LINE */
+
+    .bottom-line {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bottom-line-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .bottom-line-inner span {
+      white-space: nowrap;
+    }
+
+    .bottom-line-inner .separator {
+      width: 4px;
+      height: 4px;
+      flex: 0 0 4px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1100px) {
+      .main-nav {
+        gap: 15px;
+      }
+
+      .main-nav a {
+        font-size: 12px;
+      }
+
+      .header-inner {
+        gap: 18px;
+      }
+
+      .hero-grid {
+        column-gap: 38px;
+      }
+
+      h1 {
+        font-size: clamp(46px, 5vw, 56px);
+      }
+
+      .visual-frame {
+        min-height: 470px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        min-height: 74px;
+      }
+
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        padding: 20px var(--side) 24px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .main-nav[data-open="true"] {
+        display: flex;
+      }
+
+      .main-nav a {
+        font-size: 14px;
+      }
+
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+
+      .header-cta {
+        min-height: 44px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 48px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+        column-gap: 30px;
+      }
+
+      h1 {
+        font-size: clamp(39px, 5.2vw, 48px);
+      }
+
+      .intro {
+        font-size: 15px;
+      }
+
+      .visual-frame {
+        min-height: 420px;
+      }
+
+      .bottom-line-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 18px 0;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 680px) {
+      :root {
+        --side: 21px;
+      }
+
+      .header-inner {
+        min-height: 70px;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .brand-caption {
+        font-size: 9px;
+      }
+
+      .header-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        margin-left: auto;
+      }
+
+      .hero {
+        padding: 42px 0 34px;
+      }
+
+      .hero-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .eyebrow {
+        order: 1;
+        margin: 0 0 17px;
+        font-size: 10px;
+      }
+
+      h1 {
+        order: 2;
+        max-width: 520px;
+        font-size: clamp(37px, 9.2vw, 43px);
+        line-height: 1.08;
+        letter-spacing: -.055em;
+      }
+
+      .intro {
+        order: 3;
+        margin-top: 18px;
+        font-size: 15px;
+        line-height: 1.62;
+      }
+
+      .hero-actions {
+        order: 4;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 23px;
+      }
+
+      .button-primary {
+        width: 100%;
+      }
+
+      .button-secondary {
+        min-height: 42px;
+      }
+
+      .hero-visual {
+        order: 5;
+        max-width: none;
+        margin-top: 20px;
+      }
+
+      .visual-frame {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+        border-radius: 8px;
+      }
+
+      .paper-sheet {
+        width: 48%;
+        height: 70%;
+        left: 26%;
+        top: 13%;
+      }
+
+      .art-shape {
+        width: 28%;
+        left: 37%;
+        top: 32%;
+      }
+
+      .art-brush {
+        height: 39%;
+        right: 22%;
+        top: 27%;
+      }
+
+      .placeholder-note {
+        left: 15px;
+        bottom: 14px;
+        max-width: 190px;
+        font-size: 9px;
+      }
+
+      .visual-index {
+        top: 14px;
+        right: 14px;
+        font-size: 9px;
+      }
+
+      .directions {
+        order: 6;
+        margin-top: 24px;
+        padding-top: 17px;
+        gap: 11px 16px;
+      }
+
+      .direction {
+        font-size: 12px;
+      }
+
+      .bottom-line-inner {
+        justify-content: flex-start;
+        gap: 10px 13px;
+        min-height: 0;
+        padding: 17px 0;
+        font-size: 9px;
+        letter-spacing: .08em;
+      }
+
+      .bottom-line-inner .separator {
+        width: 3px;
+        height: 3px;
+        flex-basis: 3px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      :root {
+        --side: 17px;
+      }
+
+      h1 {
+        font-size: 35px;
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .bottom-line-inner {
+        font-size: 8px;
+      }
+    }
+
+    /* REDUCED MOTION */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="#top" aria-label="СОВУШКА — на главную">
+        <span class="brand-mark" aria-hidden="true">С</span>
+
+        <span>
+          <span class="brand-name">СОВУШКА</span>
+          <span class="brand-caption">Детская студия</span>
+        </span>
+      </a>
+
+      <nav
+        class="main-nav"
+        id="main-nav"
+        aria-label="Основная навигация"
+        data-open="false"
+      >
+        <a href="#directions">Направления</a>
+
+        <a
+          href="https://vk.ru/lepkaclub"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Сообщество VK
+        </a>
+      </nav>
+
+      <a
+        class="header-cta"
+        href="https://vk.ru/lepkaclub"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Записаться <span aria-hidden="true">↗</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Открыть меню"
+        aria-controls="main-nav"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" aria-labelledby="hero-title">
+
+      <div class="container hero-grid">
+
+        <p class="eyebrow">
+          Детская студия · Соломбала · Архангельск
+        </p>
+
+        <h1 id="hero-title">
+          Творчество и развитие в своём ритме
+        </h1>
+
+        <p class="intro">
+          Занятия для детей и взрослых: от раннего развития
+          и подготовки к школе до живописи, рукоделия
+          и творческих мастерских.
+        </p>
+
+        <div
+          class="directions"
+          id="directions"
+          aria-label="Основные направления студии"
+        >
+          <span class="direction">
+            Развитие и обучение
+          </span>
+
+          <span class="direction">
+            Творческие занятия
+          </span>
+
+          <span class="direction">
+            Занятия для детей и взрослых
+          </span>
+        </div>
+
+        <div class="hero-actions">
+
+          <a
+            class="button button-primary"
+            href="https://vk.ru/lepkaclub"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Подобрать занятие
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            class="button button-secondary"
+            href="#directions"
+          >
+            Посмотреть направления
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </a>
+
+        </div>
+
+        <!-- Временная заглушка вместо фотографии студии -->
+        <figure class="hero-visual">
+
+          <div
+            class="visual-frame"
+            role="img"
+            aria-label="Временная графическая заглушка. Здесь будет фотография творческого занятия в студии СОВУШКА."
+          >
+
+            <div class="visual-art" aria-hidden="true">
+              <span class="paper-sheet"></span>
+              <span class="art-shape"></span>
+              <span class="art-line"></span>
+              <span class="art-brush"></span>
+            </div>
+
+            <span class="visual-index" aria-hidden="true">
+              АТЕЛЬЕ / 01
+            </span>
+
+            <span class="placeholder-note">
+              Здесь будет фотография занятий студии
+            </span>
+
+          </div>
+
+        </figure>
+
+      </div>
+    </section>
+
+    <div class="bottom-line" aria-label="Направления студии">
+
+      <div class="container bottom-line-inner">
+
+        <span>Развитие</span>
+        <i class="separator" aria-hidden="true"></i>
+
+        <span>Подготовка к школе</span>
+        <i class="separator" aria-hidden="true"></i>
+
+        <span>Творчество</span>
+        <i class="separator" aria-hidden="true"></i>
+
+        <span>Живопись и рукоделие</span>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    (() => {
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector("#main-nav");
+
+      if (!toggle || !nav) return;
+
+      const closeMenu = () => {
+        nav.dataset.open = "false";
+
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Открыть меню");
+      };
+
+      toggle.addEventListener("click", () => {
+        const isOpen = nav.dataset.open === "true";
+
+        nav.dataset.open = String(!isOpen);
+
+        toggle.setAttribute(
+          "aria-expanded",
+          String(!isOpen)
+        );
+
+        toggle.setAttribute(
+          "aria-label",
+          isOpen ? "Открыть меню" : "Закрыть меню"
+        );
+      });
+
+      nav.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (
+          !nav.contains(event.target) &&
+          !toggle.contains(event.target)
+        ) {
+          closeMenu();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
